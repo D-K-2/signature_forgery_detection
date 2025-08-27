@@ -6,7 +6,7 @@ REQ_FILE = requirements.txt
 # Create virtual environment
 .PHONY: venv
 venv:
-	python3 -m venv $(VENV_DIR)
+	python -m venv $(VENV_DIR)
 
 # Activate virtual environment and install dependencies
 .PHONY: install

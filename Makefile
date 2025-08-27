@@ -1,4 +1,3 @@
-
 # Variables
 VENV_DIR = venv
 REQ_FILE = requirements.txt
@@ -6,13 +5,15 @@ REQ_FILE = requirements.txt
 # Create virtual environment
 .PHONY: venv
 venv:
-	python3 -m venv $(VENV_DIR)
+	python -m venv $(VENV_DIR)
 
 # Activate virtual environment and install dependencies
 .PHONY: install
 install: venv
-	. $(VENV_DIR)/bin/activate && pip install -r $(REQ_FILE)
-
+	@powershell -command "& '.\$(VENV_DIR)\Scripts\activate.ps1'"
+	@pip install -r $(REQ_FILE)
+	
+	
 # Run OCR Algorithm
 .PHONY: run-ocr
 run-ocr:
